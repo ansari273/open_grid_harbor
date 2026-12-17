@@ -64,7 +64,7 @@ from open_grid_harbor.batch import execute
 
 # ─── defaults ──────────────────────────────────────────────────────────────
 
-DEFAULT_INPUT_ROOT = Path(__file__).parent / "tests" / "data" / "cyme_models"
+DEFAULT_INPUT_ROOT = Path(__file__).parent / "tests" / "data" / "cyme_models" /"ieee_123_node"
 DEFAULT_OUTPUT_ROOT = Path(__file__).parent / "output"
 
 # ─── CLI ───────────────────────────────────────────────────────────────────
