@@ -1,0 +1,10 @@
+new WireData.1/0 RDC=0.695936 RAC=0.695936 RUnits=km GMRAC=0.135941 GMRUnits=cm Radius=0.50546 RadUnits=cm NormAmps=230.0 EmergAmps=230.0
+new WireData.1/0AA RDC=0.60273 RAC=0.60273 RUnits=km GMRAC=1.121664 GMRUnits=cm Radius=0.46736 RadUnits=cm NormAmps=310.0 EmergAmps=310.0
+new WireData.14AWG_AW_1ST_GROUNDWIRE_ST RDC=32.349998 RAC=32.349998 RUnits=km GMRAC=0.127 GMRUnits=cm Radius=0.08128 RadUnits=cm NormAmps=600.0 EmergAmps=600.0
+new WireData.14AWG_CR_7CU_CU RDC=16.0 RAC=16.0 RUnits=km GMRAC=0.127 GMRUnits=cm Radius=0.08128 RadUnits=cm NormAmps=600.0 EmergAmps=600.0
+new WireData.14AWG_CW_1ST_GROUNDWIRE_ST RDC=29.9 RAC=29.9 RUnits=km GMRAC=0.127 GMRUnits=cm Radius=0.08128 RadUnits=cm NormAmps=600.0 EmergAmps=600.0
+new WireData.336_400 RDC=0.19014 RAC=0.19014 RUnits=km GMRAC=0.743712 GMRUnits=cm Radius=0.91567 RadUnits=cm NormAmps=530.0 EmergAmps=530.0
+new WireData.4/0 RDC=0.367852 RAC=0.367852 RUnits=km GMRAC=0.248107 GMRUnits=cm Radius=0.71501 RadUnits=cm NormAmps=340.0 EmergAmps=340.0
+new WireData.CN_COOPER_1/3_6X14 RDC=0.1727 RAC=0.1727 RUnits=km GMRAC=0.5084 GMRUnits=cm Radius=0.67055 RadUnits=cm NormAmps=480.0 EmergAmps=480.0
+new WireData.DEFAULT RDC=0.153976 RAC=0.153976 RUnits=km GMRAC=0.39243 GMRUnits=cm Radius=0.4455145 RadUnits=cm NormAmps=738.0 EmergAmps=738.0
+new WireData.NONE RDC=0.3448610116917204 RAC=0.3448610116917204 RUnits=km GMRAC=1e-05 GMRUnits=cm Radius=5e-06 RadUnits=cm NormAmps=600.0 EmergAmps=600.0

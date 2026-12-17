@@ -1,0 +1,4 @@
+! IEEE 34-bus test feeder (Mod 1)
+Redirect ieee34Mod1.dss
+Solve
+BusCoords IEEE34_BusXY.csv

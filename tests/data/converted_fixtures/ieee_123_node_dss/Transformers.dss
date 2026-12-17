@@ -1,0 +1,10 @@
+new Transformer.160-67_A Phases=1 Windings=2 Buses=(160.1, 67.1) XfmrCode=DEFAULT_160-67_A Enabled=True
+new Transformer.160-67_B Phases=1 Windings=2 Buses=(160.2, 67.2) XfmrCode=DEFAULT_160-67_B Enabled=True
+new Transformer.160-67_C Phases=1 Windings=2 Buses=(160.3, 67.3) XfmrCode=DEFAULT_160-67_C Enabled=True
+new Transformer.9-14_A Phases=1 Windings=2 Buses=(9.1, 14.1) XfmrCode=NON-REVERSIBLE_9-14_A Enabled=True
+new Transformer.150-149_A Phases=1 Windings=2 Buses=(149_0_1.1, 149_1_1.1) XfmrCode=REGULATOR_150_149_150-149_A Enabled=True
+new Transformer.150-149_B Phases=1 Windings=2 Buses=(149_1_1.2, 149_2_1.2) XfmrCode=REGULATOR_150_149_150-149_B Enabled=True
+new Transformer.150-149_C Phases=1 Windings=2 Buses=(149_2_1.3, 149.3) XfmrCode=REGULATOR_150_149_150-149_C Enabled=True
+new Transformer.25-26_A Phases=1 Windings=2 Buses=(25.1, 26.1) XfmrCode=DEFAULT_25-26_A Enabled=True
+new Transformer.25-26_C Phases=1 Windings=2 Buses=(25.3, 26.3) XfmrCode=DEFAULT_25-26_C Enabled=True
+new Transformer.61-610_1 Phases=3 Windings=2 Buses=(61_primary.1.2.3, 610.1.2.3) XfmrCode=XFM-1 Enabled=True

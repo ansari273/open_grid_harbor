@@ -1,0 +1,9 @@
+new RegControl.160-67_A_A Transformer=160-67_A Winding=2 VReg=124.0 Band=2.0 PTRatio=20.0 CTPrim=300.0 R=0.6 X=1.3 Bus=67.1 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2
+new RegControl.160-67_B_B Transformer=160-67_B Winding=2 VReg=124.0 Band=2.0 PTRatio=20.0 CTPrim=300.0 R=1.4 X=2.6 Bus=67.2 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2
+new RegControl.160-67_C_C Transformer=160-67_C Winding=2 VReg=124.0 Band=2.0 PTRatio=20.0 CTPrim=300.0 R=0.2 X=1.4 Bus=67.3 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2
+new RegControl.9-14_A_A Transformer=9-14_A Winding=2 VReg=120.0 Band=2.0 PTRatio=20.0 CTPrim=50.0 R=0.4 X=0.4 Bus=14.1 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2
+new RegControl.150-149_A_A Transformer=150-149_A Winding=2 VReg=120.0 Band=2.0 PTRatio=20.0 CTPrim=700.0 R=3.0 X=7.5 Bus=149.1 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2
+new RegControl.150-149_B_B Transformer=150-149_B Winding=2 VReg=125.999994 Band=2.0 PTRatio=20.0 CTPrim=700.0 R=0.0 X=0.0 Bus=149.2 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2
+new RegControl.150-149_C_C Transformer=150-149_C Winding=2 VReg=125.999994 Band=2.0 PTRatio=20.0 CTPrim=700.0 R=0.0 X=0.0 Bus=149.3 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2
+new RegControl.25-26_A_A Transformer=25-26_A Winding=2 VReg=120.0 Band=1.0 PTRatio=20.0 CTPrim=50.0 R=0.4 X=0.4 Bus=26.1 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2
+new RegControl.25-26_C_C Transformer=25-26_C Winding=2 VReg=120.0 Band=1.0 PTRatio=20.0 CTPrim=50.0 R=0.4 X=0.4 Bus=26.3 Delay=15.0 Reversible=False TapDelay=2.0 MaxTapChange=10 TapWinding=2

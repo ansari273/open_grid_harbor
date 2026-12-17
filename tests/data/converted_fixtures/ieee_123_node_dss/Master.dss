@@ -1,0 +1,19 @@
+Clear
+
+New Circuit.150 Bus1=150.1.2.3 BasekV=4.16 pu=0.9999706163461538 Angle=0.0 Phases=3 Enabled=True !Z1=[0.0, 0.0] Z0=[0.0, 0.0]
+redirect WireData.dss
+redirect LineCodes.dss
+redirect SwitchCodes.dss
+redirect TransformerCodes.dss
+redirect Transformers.dss
+redirect Capacitors.dss
+redirect Lines.dss
+redirect Loads.dss
+redirect Switches.dss
+redirect RegControllers.dss
+redirect SwitchConfig.dss
+New EnergyMeter.SourceMeter element=Line.150-149
+Set Voltagebases=[0.48, 4.16]
+calcv
+Solve
+redirect BusCoords.dss

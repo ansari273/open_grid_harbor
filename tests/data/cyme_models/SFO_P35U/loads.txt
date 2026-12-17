@@ -1,0 +1,29 @@
+[GENERAL]
+DATE=June 15, 2021 at 13:07:36
+CYME_VERSION=8.02
+
+[SI]
+
+[LOADS]
+FORMAT_LOADS=SectionID,DeviceNumber,LoadType,Connection,Location
+p35ulv1_load_p35ulv1,p35ulv1_load_p35ulv1,SPOT,6,0
+p35ulv2_load_p35ulv2,p35ulv2_load_p35ulv2,SPOT,6,0
+p35ulv3_load_p35ulv3,p35ulv3_load_p35ulv3,SPOT,6,0
+p35ulv4_load_p35ulv4,p35ulv4_load_p35ulv4,SPOT,6,0
+p35ulv5_load_p35ulv5,p35ulv5_load_p35ulv5,SPOT,0,0
+p35ulv6_load_p35ulv6,p35ulv6_load_p35ulv6,SPOT,6,0
+p35ulv7_load_p35ulv7,p35ulv7_load_p35ulv7,SPOT,0,0
+p35ulv8_load_p35ulv8,p35ulv8_load_p35ulv8,SPOT,6,0
+p35ulv9_load_p35ulv9,p35ulv9_load_p35ulv9,SPOT,6,0
+
+[CUSTOMER LOADS]
+FORMAT_CUSTOMERLOADS=SectionID,DeviceNumber,LoadType,ValueType,LoadPhase,Value1,Value2,CustomerNumber,CustomerType,CenterTapPercent,CenterTapPercent2,LoadValue1N1,LoadValue1N2,LoadValue2N1,LoadValue2N2,ConnectionStatus
+p35ulv1_load_p35ulv1,p35ulv1_load_p35ulv1,SPOT,0,C,,,p35ulv1_load_p35ulv1,com_20810,50.0,50.0,3.1096154089603396,0.8999536352252115,3.1096154089603396,0.8999536352252115,0
+p35ulv2_load_p35ulv2,p35ulv2_load_p35ulv2,SPOT,0,C,,,p35ulv2_load_p35ulv2,com_17644,50.0,50.0,1.7017294192196202,0.31733576760167176,1.7017294192196202,0.31733576760167176,0
+p35ulv3_load_p35ulv3,p35ulv3_load_p35ulv3,SPOT,0,A,,,p35ulv3_load_p35ulv3,com_34081,50.0,50.0,3.115413157183055,1.0362320526286772,3.115413157183055,1.0362320526286772,0
+p35ulv4_load_p35ulv4,p35ulv4_load_p35ulv4,SPOT,0,B,,,p35ulv4_load_p35ulv4,com_35442,50.0,50.0,6.2144140360104805,1.7877808629201233,6.2144140360104805,1.7877808629201233,0
+p35ulv5_load_p35ulv5,p35ulv5_load_p35ulv5,SPOT,0,ABC,36.93502983927156,10.984801665360203,p35ulv5_load_p35ulv5,com_20717,,,,,,,0
+p35ulv6_load_p35ulv6,p35ulv6_load_p35ulv6,SPOT,0,B,,,p35ulv6_load_p35ulv6,com_33747,50.0,50.0,1.1522187211102024,0.1254646123654986,1.1522187211102024,0.1254646123654986,0
+p35ulv7_load_p35ulv7,p35ulv7_load_p35ulv7,SPOT,0,ABC,18.271253786773748,5.700527191902825,p35ulv7_load_p35ulv7,com_19668,,,,,,,0
+p35ulv8_load_p35ulv8,p35ulv8_load_p35ulv8,SPOT,0,A,,,p35ulv8_load_p35ulv8,com_41321,50.0,50.0,8.327724284981663,1.1098732244717968,8.327724284981663,1.1098732244717968,0
+p35ulv9_load_p35ulv9,p35ulv9_load_p35ulv9,SPOT,0,A,,,p35ulv9_load_p35ulv9,com_20970,50.0,50.0,7.390444193104823,2.0131488313883352,7.390444193104823,2.0131488313883352,0
