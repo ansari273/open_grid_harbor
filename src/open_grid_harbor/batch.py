@@ -53,9 +53,10 @@ def _setup_logging(log_file: Path) -> None:
 
 
 def _iter_input_folders(input_root: Path):
-    """Yield (name, path) for every sub-folder that has a Network.txt file —
-    tolerant of case (e.g. "network.txt"), same as convert_one's own file
-    lookup, so a folder isn't silently skipped just because its CYME export
+    """Yield (name, path) for every folder that has a Network.txt file —
+    input_root itself if it directly has one, otherwise each of its
+    immediate sub-folders that do. The lookup is tolerant of case (e.g.
+    "network.txt"), same as convert_one's own file lookup, so a folder isn't silently skipped just because its CYME export
     used different casing than what a given circuit happens to use.
 
     Ordered smallest-to-largest by Network.txt's own file size — a cheap,
@@ -65,6 +66,10 @@ def _iter_input_folders(input_root: Path):
     largest-circuit slowness/failures last rather than first. Folder name is
     just a tiebreaker for a deterministic order between same-sized files.
     """
+    if resolve_source_file(input_root, "Network.txt").exists():
+        yield input_root.name, input_root
+        return
+
     candidates: list[tuple[str, Path, int]] = []
     for folder in input_root.iterdir():
         if not folder.is_dir():
@@ -76,6 +81,20 @@ def _iter_input_folders(input_root: Path):
     candidates.sort(key=lambda candidate: (candidate[2], candidate[0]))
     for name, folder, _size in candidates:
         yield name, folder
+
+
+def _skipped_parent_folders(input_root: Path) -> list[Path]:
+    """Sub-folders of input_root that are not circuits themselves but contain
+    some, which _iter_input_folders does not descend into."""
+    if resolve_source_file(input_root, "Network.txt").exists():
+        return []
+    return [
+        folder
+        for folder in sorted(input_root.iterdir())
+        if folder.is_dir()
+        and not resolve_source_file(folder, "Network.txt").exists()
+        and any(_iter_input_folders(folder))
+    ]
 
 
 def _iter_opendss_folders(input_root: Path):
@@ -108,8 +127,14 @@ def run(
     Returns the number of circuits that failed.
     """
     folders = list(_iter_input_folders(input_root))
+    skipped = _skipped_parent_folders(input_root)
+    for folder in skipped:
+        logger.warning(f'Skipped {folder.name}: its models are one level deeper. Run: -i "{folder}"')
     if not folders:
-        logger.error(f"No CYME folders found under {input_root}")
+        logger.error(
+            f"No CYME model found: {input_root} and its immediate sub-folders "
+            "have no Network.txt"
+        )
         return 1
 
     successes: list[str] = []
@@ -197,6 +222,10 @@ def run(
         logger.error(f"  Failed: {len(failures)}")
         for n in failures:
             logger.error(f"    FAIL {n}")
+    if skipped:
+        logger.warning(
+            f"  Skipped (models one level deeper): {', '.join(folder.name for folder in skipped)}"
+        )
     _log_ambiguous_capacitor_controls(ambiguous_capacitor_controls)
     _log_disabled_regulator_phases(disabled_regulator_phases)
 

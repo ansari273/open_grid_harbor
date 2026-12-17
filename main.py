@@ -80,7 +80,7 @@ def _parse_args() -> argparse.Namespace:
         "--input-root",
         default=DEFAULT_INPUT_ROOT,
         type=Path,
-        help="Root directory containing one or more CYME circuit folders.",
+        help="A CYME circuit folder, or a root directory containing such folders.",
     )
     parser.add_argument(
         "-o",

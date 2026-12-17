@@ -18,7 +18,8 @@ Checks implemented
 ------------------
 2c     Delta / Wye terminal counts on transformer bus notation
 2e     Asset naming uses DeviceNumber (not SectionID or EqID_SectionID)
-2f     No spurious intermediate buses in Transformers.dss
+2f     No spurious intermediate buses in Transformers.dss (a generated-looking
+       bus name that is neither a CYME node nor connected to anything else)
 2g     Fuse / switch / recloser line Units must be ft
 2h     Fuse / switch / recloser Phases must cover all downstream-bus phases
 2i     Delta-secondary transformer secondary must span all downstream phases
@@ -289,7 +290,16 @@ def _load_source(network_file: Path, equipment_file: Path) -> Optional[dict]:
         except Exception:
             pass  # section may not exist
 
+    node_ids: set[str] = set()
+    try:
+        node_df = read_cyme_data(str(network_file), "NODE")
+        if not node_df.empty and "NodeID" in node_df.columns:
+            node_ids = {str(node).strip().lower() for node in node_df["NodeID"]}
+    except Exception:
+        pass  # section may not exist
+
     return {
+        "node_ids":                    node_ids,
         "section_id_map":              section_id_map,
         "device_to_section":           device_to_section,
         "all_device_numbers":          all_device_numbers,
@@ -603,7 +613,25 @@ def _check_asset_naming(
 
 # ─── Rule 2f: no intermediate buses in transformers ─────────────────────────
 
-def _check_intermediate_buses(transformers: list[dict]) -> list[Issue]:
+def _connected_buses(elements: list[dict]) -> set[str]:
+    """Lower-cased names of every bus the given line-like elements connect to."""
+    return {
+        _parse_bus(element[key])[0].lower()
+        for element in elements
+        for key in ("bus1", "bus2")
+        if element.get(key)
+    }
+
+
+def _check_intermediate_buses(transformers: list[dict], known_buses: set[str]) -> list[Issue]:
+    """
+    Flag transformer buses that look generated and lead nowhere.
+
+    The name alone proves nothing: CYME nodes can be named "node_5_12", and the
+    reader deliberately adds "<bus>_primary" buses when it puts parallel
+    branches in series. known_buses (lower case) holds the CYME nodes and the
+    buses connected to another element; only names outside it are spurious.
+    """
     issues: list[Issue] = []
     for xf in transformers:
         name = xf["_name"]
@@ -611,7 +639,7 @@ def _check_intermediate_buses(transformers: list[dict]) -> list[Issue]:
         if not buses_str:
             continue
         for bus, _ in _parse_buses(buses_str):
-            if _INTERMEDIATE_RE.search(bus):
+            if _INTERMEDIATE_RE.search(bus) and bus.lower() not in known_buses:
                 issues.append(Issue(
                     rule="2f",
                     asset=name,
@@ -1245,11 +1273,17 @@ def validate_conversion(
     # ── Checks that need only DSS output ─────────────────────
     result.issues += _check_transformer_terminals(transformers, xfmr_codes)
     result.issues += _check_phase_consistency(transformers, xfmr_codes)
-    result.issues += _check_intermediate_buses(transformers)
     result.issues += _check_device_units(all_devices)
 
     # ── Checks that need CYME source ─────────────────────────
     source = _load_source(network_file, equip_file)
+
+    lines = _load_dss(output_path / "Lines.dss")
+    known_buses = _connected_buses(lines + all_devices + reactors)
+    if source is not None:
+        known_buses |= source["node_ids"]
+    result.issues += _check_intermediate_buses(transformers, known_buses)
+
     if source is not None:
         sid_map    = source["section_id_map"]
         dev_to_sec = source["device_to_section"]

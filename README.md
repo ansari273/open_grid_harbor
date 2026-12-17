@@ -3,7 +3,7 @@
 Convert CYME distribution models to OpenDSS and run a snapshot power flow on the result.
 
 [![License](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
-![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)
+![Python 3.11-3.13](https://img.shields.io/badge/python-3.11--3.13-blue.svg)
 
 - **Convert** CYME ASCII exports to a ready-to-run OpenDSS model
 - **Check** the converted model against its CYME source
@@ -13,94 +13,138 @@ You do not need OpenDSS installed; the engine comes with the Python packages. Yo
 
 ## Install
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. It also downloads Python if you do not have a suitable version.
+Works on Windows 10/11 (64-bit), macOS 14 or newer on Apple Silicon, macOS 13 or newer on Intel, and Linux. You do not need to install Python yourself: [uv](https://docs.astral.sh/uv/) downloads it if needed.
 
-### To use the tool (no clone needed)
+**1. Install uv and Git**
 
-```bash
-uv tool install --python 3.12 git+https://github.com/ansari273/open_grid_harbor
+Windows (PowerShell):
+
+```powershell
+winget install --id=astral-sh.uv -e
+winget install --id=Git.Git -e
 ```
 
-This adds the `open_grid_harbor` command to your system. Installing from a Git URL requires [Git](https://git-scm.com/downloads). If the command is not found afterwards, run `uv tool update-shell` and open a new terminal.
-
-To get the latest version later, run `uv tool upgrade open_grid_harbor`. To try it without installing:
+Mac (Terminal):
 
 ```bash
-uvx --python 3.12 --from git+https://github.com/ansari273/open_grid_harbor open_grid_harbor --help
+curl -LsSf https://astral.sh/uv/install.sh | sh
+xcode-select --install      # installs Git; says so if you already have it
 ```
 
-### To work on the code, or run the examples and tests
+**Close the terminal and open a new one** (restart VS Code if you use its terminal), otherwise `uv` is not found. `uv --version` should print a version number.
+
+**2. Download the project and install its packages** (same on Windows and Mac)
 
 ```bash
 git clone https://github.com/ansari273/open_grid_harbor
 cd open_grid_harbor
-uv sync --extra dev
+uv sync
 ```
 
-`uv sync` creates `.venv` with the exact package versions recorded in `uv.lock`. (The install without a clone uses the newest compatible versions instead.) Put `uv run` in front of the commands below, for example `uv run open_grid_harbor --help`, or activate the environment:
+**3. Check that it works** with a small example from the repository:
 
 ```bash
-.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+uv run python main.py -i tests/data/cyme_models/13_node -o output
 ```
 
-To update later, run `git pull` and then `uv sync --extra dev`.
+It should end with `Succeeded: 1` and `OK   13_node`. The results are in `output/13_node_dss/`.
+
+To update later, run `git pull` and then `uv sync`.
+
+## Run main.py
+
+Run these from the `open_grid_harbor` folder. They are the same on Windows and Mac; `uv run` uses the right Python, so there is nothing to activate.
+
+| What you want | Command |
+|---|---|
+| Everything: convert, validate, power flow | `uv run python main.py -i my_models -o output` |
+| Convert and validate, no power flow | `uv run python main.py -i my_models -o output --no-powerflow` |
+| Convert and power flow, no validation | `uv run python main.py -i my_models -o output --no-validate` |
+| Convert only | `uv run python main.py -i my_models -o output --no-validate --no-powerflow` |
+| Power flow only, on an existing OpenDSS model | `uv run python main.py --powerflow-only -i output/my_feeder_dss` |
+| All eight CYME examples (takes a few minutes) | `uv run python main.py` |
+| List the options | `uv run python main.py --help` |
+
+| Option | Effect |
+|---|---|
+| `-i`, `--input-root` | One model folder, or a folder containing several (default: the CYME examples) |
+| `-o`, `--output-root` | Where results are written (default: `output` in the project folder) |
+| `--no-validate` | Skip the check against the CYME source |
+| `--no-powerflow` | Skip the power flow |
+| `--powerflow-only` | Skip conversion and solve existing OpenDSS models |
+| `--log-file` | Log file path (default: `conversion.log` in the output folder) |
+
+Put quotes around paths that contain spaces:
+
+```powershell
+uv run python main.py -i "C:\Users\me\My Models\my_feeder" -o output
+```
+
+```bash
+uv run python main.py -i "/Users/me/My Models/my_feeder" -o output
+```
+
+### Your own CYME model
+
+Export it from CYME as ASCII text files and put the three files in one folder per model:
+
+```
+my_models/
+└── my_feeder/
+    ├── Network.txt
+    ├── Equipment.txt
+    └── Load.txt        (Loads.txt also works; upper/lower case does not matter)
+```
+
+`-i` can be `my_models/my_feeder` (one model) or `my_models` (every model directly inside it). Models nested deeper are not converted; the log names the folders it skipped. Each model's results go to `output/<model folder name>_dss/`.
+
+### Power flow on an existing OpenDSS model
+
+`--powerflow-only` needs no CYME files. Point `-i` at a folder containing `Master.dss`, or at a folder of such folders. Results are written **next to each `Master.dss`**, not to `-o`, which receives only the log.
+
+### If something goes wrong
+
+| Message | Fix |
+|---|---|
+| `uv` is not recognized / command not found | Close the terminal (and VS Code) and open it again |
+| `No CYME model found` | `-i` must be a folder with `Network.txt`, or the folder directly above it |
+| `input root does not exist` | Check the path, and put quotes around it if it contains spaces |
+| `Importing the numpy C-extensions failed` | `.venv` mixes Python versions: delete the `.venv` folder and run `uv sync` |
 
 <details>
-<summary>Without uv</summary>
+<summary>Install without uv (instead of <code>uv sync</code>, not after it)</summary>
+
+You need Python 3.11, 3.12 or 3.13 (not 3.14); the commands below use 3.12. `--clear` empties an existing `.venv` instead of mixing Python versions.
+
+Windows:
+
+```powershell
+py -3.12 -m venv --clear .venv
+.venv\Scripts\python -m pip install -e .
+.venv\Scripts\python main.py -i tests/data/cyme_models/13_node -o output
+```
+
+Mac or Linux:
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev]"
+python3.12 -m venv --clear .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/python main.py -i tests/data/cyme_models/13_node -o output
 ```
 
 </details>
 
-## Try the examples
-
-The example models are in the repository, so these need a clone. Convert one of the IEEE feeders and solve it:
+<details>
+<summary>Install only the command, without downloading the project</summary>
 
 ```bash
-mkdir my_models
-cp -r tests/data/cyme_models/ieee_123_node my_models/
+uv tool install --python 3.12 git+https://github.com/ansari273/open_grid_harbor
 open_grid_harbor run -i my_models -o output
 ```
 
-The results are in `output/ieee_123_node_dss/`.
+`open_grid_harbor run` takes the same options as `main.py`, except that `-i` is required and `-o` defaults to `output` in the current folder. If the command is not found, run `uv tool update-shell` and open a new terminal. To update, run `uv tool upgrade open_grid_harbor`.
 
-To convert all eight CYME examples, which takes a few minutes, run `open_grid_harbor run -i tests/data/cyme_models`, or `python main.py` with no arguments.
-
-## Convert your own CYME model
-
-1. Export the model from CYME as ASCII text files.
-2. Put the three files in one folder per circuit:
-
-   ```
-   my_models/
-   └── my_feeder/
-       ├── Network.txt
-       ├── Equipment.txt
-       └── Load.txt        (Loads.txt also works; upper/lower case does not matter)
-   ```
-
-3. Run `open_grid_harbor run -i my_models -o output`.
-
-| Option | Effect |
-|---|---|
-| `-i`, `--input-root` | Folder containing the circuit folders (required) |
-| `-o`, `--output-root` | Where results are written (default: `output` in the current folder) |
-| `--no-validate` | Skip the check against the CYME source |
-| `--no-powerflow` | Convert only |
-| `--powerflow-only` | Skip conversion and solve existing OpenDSS models (below) |
-| `--log-file` | Log file path (default: `conversion.log` in the output folder) |
-
-## Run a power flow on an OpenDSS model
-
-Point `-i` at a folder containing `Master.dss`, or at a folder of such folders. Results are written next to each `Master.dss`.
-
-```bash
-open_grid_harbor run --powerflow-only -i path/to/model
-```
+</details>
 
 ## Output files
 
@@ -138,8 +182,8 @@ More examples, written as short tests:
 - [tests/test_examples/test_snapshot_powerflow.py](tests/test_examples/test_snapshot_powerflow.py)
 
 ```bash
-pytest tests/test_examples -v    # examples only
-pytest                           # everything
+uv run --extra dev pytest tests/test_examples -v    # examples only
+uv run --extra dev pytest                           # everything
 ```
 
 The example models and where they come from are listed in [tests/data/README.md](tests/data/README.md).
@@ -149,12 +193,12 @@ The example models and where they come from are listed in [tests/data/README.md]
 Readers and writers for OpenDSS and CIM (IEC 61968-13) are also included:
 
 ```bash
-open_grid_harbor convert --reader cim_iec_61968_13 --writer opendss --input model.xml --output output
-open_grid_harbor list-readers
-open_grid_harbor list-writers
+uv run open_grid_harbor convert --reader cim_iec_61968_13 --writer opendss --input model.xml --output output
+uv run open_grid_harbor list-readers
+uv run open_grid_harbor list-writers
 ```
 
-For CYME models use `open_grid_harbor run`: it writes one combined model and also runs the checks and the power flow. The `convert` command writes a sub-folder per substation and feeder.
+For CYME models use `main.py`: it writes one combined model and also runs the checks and the power flow. The `convert` command writes a sub-folder per substation and feeder.
 
 ## Known limitations
 
@@ -163,7 +207,6 @@ For CYME models use `open_grid_harbor run`: it writes one combined model and als
 - **Center-tapped loads** whose kW is given only in the `LoadValue1N1`-style columns of `[CUSTOMER LOADS]` are skipped.
 - **Files containing both a transmission source and feeder head sources** are converted with all sources connected in parallel, which causes large circulating power.
 - **The SMART-DS examples (`SFO_P*`) have both problems**, and also list their 230 kV source voltage as line-to-line where line-to-neutral is expected. Use them as conversion examples; their power-flow results are not meaningful.
-- **Validation rule 2f** flags bus names ending in `_primary` or `_<number>_<number>`, so a conversion verdict of FAIL with only 2f issues can be a false alarm.
 
 ## License
 

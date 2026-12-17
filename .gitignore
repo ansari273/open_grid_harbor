@@ -183,6 +183,8 @@ cython_debug/
 /*.dss
 /test_circuit/
 /output/
+# Your own models (see README); real network data should not be published
+/my_models/
 
 # Example data must stay tracked even where the patterns above match
 !/tests/data/**/*.csv

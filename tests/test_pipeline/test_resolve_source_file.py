@@ -11,7 +11,7 @@ from pathlib import Path
 
 from open_grid_harbor import pipeline
 from open_grid_harbor.pipeline import convert_one, resolve_source_file
-from open_grid_harbor.batch import _iter_input_folders
+from open_grid_harbor.batch import _iter_input_folders, _skipped_parent_folders
 
 
 def test_resolve_source_file_returns_the_exact_case_match_when_present(tmp_path):
@@ -177,3 +177,23 @@ def test_iter_input_folders_breaks_a_size_tie_by_folder_name(tmp_path):
     found = list(_iter_input_folders(tmp_path))
 
     assert [name for name, _folder in found] == ["a_folder", "z_folder"]
+
+
+def test_iter_input_folders_accepts_a_single_circuit_folder(tmp_path):
+    """-i may point straight at one circuit, not only at a folder of circuits."""
+    circuit_dir = tmp_path / "13_node"
+    circuit_dir.mkdir()
+    (circuit_dir / "network.txt").write_text("", encoding="utf-8")
+
+    assert list(_iter_input_folders(circuit_dir)) == [("13_node", circuit_dir)]
+
+
+def test_skipped_parent_folders_reports_models_nested_too_deep(tmp_path):
+    for folder in ("circuit", "region/nested_circuit", "notes"):
+        (tmp_path / folder).mkdir(parents=True)
+    for circuit in ("circuit", "region/nested_circuit"):
+        (tmp_path / circuit / "Network.txt").write_text("", encoding="utf-8")
+
+    assert [name for name, _folder in _iter_input_folders(tmp_path)] == ["circuit"]
+    assert _skipped_parent_folders(tmp_path) == [tmp_path / "region"]
+    assert _skipped_parent_folders(tmp_path / "circuit") == []

@@ -34,7 +34,7 @@ def _import_writer(writer_name: str):
 @app.command("run")
 def run(
     input_root: Path = typer.Option(
-        ..., "--input-root", "-i", help="Folder containing one or more CYME circuit folders"
+        ..., "--input-root", "-i", help="A CYME circuit folder, or a folder of such folders"
     ),
     output_root: Path = typer.Option(
         Path("output"), "--output-root", "-o", help="Folder where the results are written"
